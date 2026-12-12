@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="92">
+    <author>Fab7331</author>
+    <version>1.3.0.0</version>
+    <title>
+        <en>Reel Automation</en>
+        <de>Haspelautomatik</de>
+    </title>
+    <description>
+        <en><![CDATA[Automatic reel positioning for all headers with adjustable reel.
+Set the reel by hand and save two positions in the HUD:
+- Pos 1 (raised): the reel moves there when the header is lifted (headland)
+- Pos 2 (lowered): the reel moves there when the header is lowered (working position)
+Both reel height and fore/aft position are stored. Moving the reel by hand stops the automatic for that move. Positions are saved with the savegame. Multiplayer supported.
+
+Also:
+- Reel speed: AUTO follows the driving speed (original speed at 7 km/h, 35-180 %), MAN = set by hand in 5 % steps (20-200 %) with - / + in the HUD. In AUTO, - / + adjusts the automatic by +-5 % steps
+- Lateral tilt: the lowered header follows the ground across its width by up to 5° (headers without the built-in tilt)
+- Lift height: limits how far the header is lifted (30-100 %, applies from the next lower + raise)
+- Damping: dampens the header's swinging while raised (HUD button DAMP)
+Reel speed mode is switched in the HUD; the lateral tilt is always active.
+
+Controls:
+- Ctrl + K: reel automation on/off (also clickable in the HUD)
+- Ctrl + J: mouse mode for the HUD (drag to move, click SET to save a position, x closes the HUD); also shows a closed HUD again
+- Save Pos 1 / Pos 2: no default key, can be assigned in the controls menu]]></en>
+        <de><![CDATA[Automatische Haspelverstellung für alle Schneidwerke mit verstellbarer Haspel.
+Haspel von Hand einstellen und im HUD zwei Stellungen speichern:
+- Pos 1 (ausgehoben): dorthin fährt die Haspel beim Ausheben des Schneidwerks (Vorgewende)
+- Pos 2 (abgesenkt): dorthin fährt die Haspel beim Absenken (Arbeitsstellung)
+Gespeichert werden Haspelhöhe und Vor-/Zurück-Stellung. Verstellt man die Haspel selbst, bricht die Automatik die Fahrt ab. Die Stellungen werden im Spielstand gespeichert. Multiplayer-fähig.
+
+Außerdem:
+- Haspeldrehzahl: AUTO folgt der Fahrgeschwindigkeit (Originaldrehzahl bei 7 km/h, 35-180 %), MAN = von Hand in 5-%-Schritten (20-200 %) mit - / + im HUD. In AUTO korrigiert - / + die Automatik in 5-%-Schritten
+- Querneigung: das abgesenkte Schneidwerk folgt dem Boden quer bis zu 5° (Schneidwerke ohne eingebaute Querneigung)
+- Aushubhöhe: begrenzt, wie weit das Schneidwerk angehoben wird (30-100 %, gilt ab dem nächsten Absenken + Ausheben)
+- Dämpfung: dämpft das Schwingen des Schneidwerks im ausgehobenen Zustand (HUD-Knopf DÄMPF)
+Die Drehzahl-Art wird im HUD umgeschaltet, die Querneigung ist immer aktiv.
+
+Steuerung:
+- Strg + K: Haspelautomatik an/aus (auch im HUD anklickbar)
+- Strg + J: Maus-Modus für das HUD (ziehen zum Verschieben, SET anklicken zum Speichern, x schließt das HUD); blendet ein geschlossenes HUD wieder ein
+- Pos 1 / Pos 2 speichern: ohne Standardtaste, im Steuerungsmenü belegbar]]></de>
+    </description>
+    <iconFilename>icon_reelAutomation.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/register.lua"/>
+    </extraSourceFiles>
+
+    <actions>
+        <action name="RA_TOGGLE" category="VEHICLE" axisType="HALF"/>
+        <action name="RA_HUD_MOUSE" category="VEHICLE" axisType="HALF"/>
+        <action name="RA_SET_POS1" category="VEHICLE" axisType="HALF"/>
+        <action name="RA_SET_POS2" category="VEHICLE" axisType="HALF"/>
+        <action name="RA_REEL_FASTER" category="VEHICLE" axisType="HALF"/>
+        <action name="RA_REEL_SLOWER" category="VEHICLE" axisType="HALF"/>
+    </actions>
+
+    <inputBinding>
+        <actionBinding action="RA_TOGGLE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_k"/>
+        </actionBinding>
+        <actionBinding action="RA_HUD_MOUSE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_j"/>
+        </actionBinding>
+    </inputBinding>
+
+    <l10n>
+        <text name="input_RA_TOGGLE">
+            <en>Reel automation on/off</en>
+            <de>Haspelautomatik an/aus</de>
+        </text>
+        <text name="input_RA_HUD_MOUSE">
+            <en>Reel HUD: mouse mode (move, SET positions)</en>
+            <de>Haspel-HUD: Maus-Modus (verschieben, Stellungen speichern)</de>
+        </text>
+        <text name="input_RA_SET_POS1">
+            <en>Reel: save Pos 1 (raised)</en>
+            <de>Haspel: Pos 1 speichern (ausgehoben)</de>
+        </text>
+        <text name="input_RA_SET_POS2">
+            <en>Reel: save Pos 2 (lowered)</en>
+            <de>Haspel: Pos 2 speichern (abgesenkt)</de>
+        </text>
+        <text name="ra_name">
+            <en>Reel automation</en>
+            <de>Haspelautomatik</de>
+        </text>
+        <text name="ra_hudTitle">
+            <en>Reel automation</en>
+            <de>Haspelautomatik</de>
+        </text>
+        <text name="ra_hudAuto">
+            <en>Auto</en>
+            <de>Auto</de>
+        </text>
+        <text name="ra_hudPos1">
+            <en>Pos 1 - raised</en>
+            <de>Pos 1 - ausgehoben</de>
+        </text>
+        <text name="ra_hudPos2">
+            <en>Pos 2 - lowered</en>
+            <de>Pos 2 - abgesenkt</de>
+        </text>
+        <text name="ra_hudLift">
+            <en>Lift height</en>
+            <de>Aushubhöhe</de>
+        </text>
+        <text name="ra_hudDamp">
+            <en>DAMP</en>
+            <de>DÄMPF</de>
+        </text>
+        <text name="ra_hudReelSpeed">
+            <en>Reel speed</en>
+            <de>Haspeldrehzahl</de>
+        </text>
+        <text name="ra_hudAutoShort">
+            <en>AUTO</en>
+            <de>AUTO</de>
+        </text>
+        <text name="ra_hudManual">
+            <en>MAN</en>
+            <de>MAN</de>
+        </text>
+        <text name="input_RA_REEL_FASTER">
+            <en>Reel speed + (manual)</en>
+            <de>Haspeldrehzahl + (manuell)</de>
+        </text>
+        <text name="input_RA_REEL_SLOWER">
+            <en>Reel speed - (manual)</en>
+            <de>Haspeldrehzahl - (manuell)</de>
+        </text>
+        <text name="ra_hudSet">
+            <en>SET</en>
+            <de>SET</de>
+        </text>
+        <text name="ra_hudMoveHint">
+            <en>Drag to move, click the buttons, x closes - Ctrl + J to finish</en>
+            <de>Ziehen zum Verschieben, Knöpfe anklicken, x schließt - Strg + J beendet</de>
+        </text>
+        <text name="ra_pos1">
+            <en>Pos 1 (raised)</en>
+            <de>Pos 1 (ausgehoben)</de>
+        </text>
+        <text name="ra_pos2">
+            <en>Pos 2 (lowered)</en>
+            <de>Pos 2 (abgesenkt)</de>
+        </text>
+        <text name="ra_saved">
+            <en>Reel: %s saved</en>
+            <de>Haspel: %s gespeichert</de>
+        </text>
+        <text name="ra_short_height">
+            <en>H</en>
+            <de>H</de>
+        </text>
+        <text name="ra_short_fore">
+            <en>F</en>
+            <de>V</de>
+        </text>
+        <text name="ra_stateOn">
+            <en>ON</en>
+            <de>AN</de>
+        </text>
+        <text name="ra_stateOff">
+            <en>OFF</en>
+            <de>AUS</de>
+        </text>
+    </l10n>
+</modDesc>
