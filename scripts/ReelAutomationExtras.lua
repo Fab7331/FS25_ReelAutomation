@@ -389,8 +389,8 @@ end
 -- UNGETESTET: Feder/Daempfung der Auf/Ab-Achse (Achse 3) des Anbaugelenks,
 -- pro Tonne Schneidwerk-Masse. Schwingt das Schneidwerk noch, DAMP_DAMPING_PER_T
 -- erhoehen; wirkt es zu steif/traege, beide senken.
-X.DAMP_SPRING_PER_T  = 3000
-X.DAMP_DAMPING_PER_T = 300
+X.DAMP_SPRING_PER_T  = 5000
+X.DAMP_DAMPING_PER_T = 1200
 
 function X.updateDamping(self, spec)
     local attacher, jointDesc = getJoint(self)
